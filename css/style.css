@@ -159,7 +159,9 @@ button.chip::before { content: ''; width: 6px; height: 6px; border-radius: 50%; 
 .filter-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 .filter-chips .chip::before { display: none; }
 .filter-status { color: var(--faint); font-size: 0.8125rem; }
-.project-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 30rem), 1fr)); gap: 1.25rem; }
+.project-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 30rem), 1fr)); gap: 1.25rem; align-items: start; }
+/* masonry: main.js makes each card span as many 1px rows as it is tall, so cards stack tightly in each column */
+.project-grid.is-masonry { grid-auto-rows: 1px; row-gap: 0; }
 .project { display: flex; flex-direction: column; border: 1px solid var(--card-line); border-radius: 12px; background: var(--card); overflow: hidden; transition: border-color 200ms ease, transform 300ms var(--ease); }
 .project[hidden] { display: none; }
 @media (hover: hover) { .project:hover { border-color: var(--accent); transform: translateY(-3px); box-shadow: 0 24px 60px -30px rgba(255, 92, 225, 0.45); } }
@@ -181,6 +183,9 @@ button.chip::before { content: ''; width: 6px; height: 6px; border-radius: 50%; 
 .project-code .is-command { color: #ffffff; }
 .project-code .is-command .t-prompt { margin-right: 0.5em; }
 .project-media { margin: 0 1.25rem 1.25rem; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+/* phone recordings are tall: cap the height and centre them so the card doesn't stretch */
+.project-video { display: flex; justify-content: center; background: var(--card-head); }
+.project-video video { display: block; max-width: 100%; max-height: 480px; }
 .project .button-ghost { border-color: var(--card-line); color: #ffd6f6; }
 @media (hover: hover) { .project .button-ghost:hover { background: rgba(255, 92, 225, 0.12); border-color: var(--accent); } }
 .project-links { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: auto; padding-top: 0.25rem; }
