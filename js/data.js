@@ -25,7 +25,7 @@ window.PORTFOLIO = {
   skills: [
     {
       group: 'Languages',
-      items: ['Python', 'C', 'C#', 'C++', 'Java', 'JavaScript'],
+      items: ['Python', 'C', 'C#', 'C++', 'Java', 'JavaScript', 'TypeScript'],
     },
     {
       group: 'Web, APIs and data',
@@ -68,6 +68,17 @@ window.PORTFOLIO = {
       skills: ['Python', 'Concurrency', 'Neural networks', 'Memory Management'],
       links: { code: 'https://github.com/E-Villeneuve/Audio-Mixer', demo: '' },
       image: 'assets/mic-mixer.png',
+      imageAlt: '',
+    },
+    {
+      id: 'Resume-Builder',
+      name: 'Resume Builder',
+      context: '',
+      summary:
+        'A web application for creating and customizing professional resumes. Built with React and Node.js.',
+      skills: ['TypeScript', 'React', 'Node.js'],
+      links: { code: 'https://github.com/E-Villeneuve/ResumeBuilder', demo: 'https://e-villeneuve.github.io/ResumeBuilder/' },
+      image: '',
       imageAlt: '',
     },
     {
@@ -163,7 +174,7 @@ window.PORTFOLIO = {
       summary:
         'Simple website designed to merge multiple PDFs into a single file.',
       skills: ['JavaScript', 'HTML'],
-      links: { code: 'https://github.com/E-Villeneuve/PDF-Merger', demo: '' },
+      links: { code: 'https://github.com/E-Villeneuve/PDF-Merger', demo: 'https://e-villeneuve.github.io/PDF-Merger/' },
       image: 'assets/PDF_merger.png',
       imageAlt: '',
     },

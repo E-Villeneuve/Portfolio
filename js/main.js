@@ -48,12 +48,22 @@
     return svg;
   };
 
+  // Plays silently on a loop like a GIF; with reduced motion it waits for the play button instead.
+  const videoFigure = (p) => {
+    const video = el('video', {
+      src: p.video, poster: p.poster, preload: 'metadata', 'aria-label': p.videoAlt || p.name,
+      autoplay: !reduceMotion && '', controls: reduceMotion && '', loop: '', muted: '', playsinline: '',
+    });
+    video.muted = true; // the attribute alone doesn't count as muted for autoplay in every browser
+    return el('figure', { class: 'project-media project-video' }, video);
+  };
+
   const card = (p) => {
     const links = [];
     if (p.links?.code) links.push(el('a', { class: 'button button-small', href: p.links.code, target: '_blank', rel: 'noopener' }, [githubIcon(), 'Source on GitHub']));
     if (p.links?.demo) links.push(el('a', { class: 'button button-ghost button-small', href: p.links.demo, target: '_blank', rel: 'noopener' }, 'Live demo'));
-    const media = p.image
-      ? el('figure', { class: 'project-media' }, el('img', { src: p.image, alt: p.imageAlt || p.name, loading: 'lazy' }))
+    const media = p.video ? videoFigure(p)
+      : p.image ? el('figure', { class: 'project-media' }, el('img', { src: p.image, alt: p.imageAlt || p.name, loading: 'lazy' }))
       : p.fragment ? codeBlock(p.fragment) : null;
 
     return el('article', { class: 'project', id: `project-${p.id}`, 'aria-labelledby': `title-${p.id}` }, [
@@ -74,6 +84,19 @@
 
   const cards = projects.map((p) => card(p));
   cards.forEach((c) => grid.append(c));
+
+  // masonry: each card spans as many 1px grid rows as it is tall (plus the gap), so short cards
+  // stack under each other instead of leaving a hole beside a tall one. Re-measured whenever a
+  // card changes size (images loading, text wrapping, a card coming back after filtering).
+  if ('ResizeObserver' in window) {
+    grid.classList.add('is-masonry');
+    const fit = (c) => {
+      const gap = parseFloat(getComputedStyle(grid).columnGap) || 0;
+      c.style.gridRowEnd = `span ${Math.ceil(c.offsetHeight + gap)}`;
+    };
+    const resized = new ResizeObserver((entries) => entries.forEach((e) => fit(e.target)));
+    cards.forEach((c) => resized.observe(c));
+  }
 
   // filter chips: skills used by at least one project, most used first
   const projectSkills = [...new Set(projects.flatMap((p) => p.skills))]
